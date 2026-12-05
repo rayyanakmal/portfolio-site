@@ -50,21 +50,25 @@ node scripts/check-links.mjs              # links (exists after Task 7)
 **Description:** Build the page frame every later slice drops into: full `<head>` (title, description, Open Graph, Twitter card, favicon, `Person` JSON-LD), the CSS design tokens and typography, the `header`/`main`/`footer` landmarks, and a working skip-link with visible focus styles.
 
 **Acceptance criteria:**
-- [ ] `<head>` has title, meta description, `og:title`/`og:description`/`og:image`, `twitter:card`, favicon; `Person` JSON-LD with name, jobTitle, and `sameAs` (placeholder URLs marked TODO)
-- [ ] CSS tokens defined at file top (`--color-*`, `--space-*`, `--text-*`, `--radius`); system font stack; one accent color
-- [ ] `header` / `main#main` / `footer` landmarks present; one `<h1>` in the page
-- [ ] Skip-link is the first focusable element and jumps to `#main`
-- [ ] `:focus-visible` ring visible on every focusable element
-- [ ] Auto dark mode via `prefers-color-scheme` (no toggle)
-- [ ] Animations guarded by `@media (prefers-reduced-motion: no-preference)`
-- [ ] No horizontal scroll at 320 px or 390 px
+- [x] `<head>` has title, meta description, `og:title`/`og:description`/`og:image`, `twitter:card`, favicon, canonical, theme-color for both schemes
+- [x] `Person` JSON-LD with name, jobTitle, url — `sameAs` deferred behind a `TODO(content)` comment instead of shipping placeholder URLs (invalid structured data is worse than absent data; Task 6 fills it)
+- [x] CSS tokens defined at file top (`--color-*`, `--space-*`, `--text-*`, `--radius`); system font stack; one accent
+- [x] `header` / `main#main` / `footer` landmarks present; one `<h1>`
+- [x] Skip-link is the first focusable element and its target `#main` exists in the document
+- [x] `:focus-visible` ring declared globally, never removed
+- [x] Auto dark mode via `prefers-color-scheme` (no toggle)
+- [x] Motion guarded — `prefers-reduced-motion: reduce` block neutralises animation/transition for anything added later
+- [ ] No horizontal scroll at 320 px or 390 px → **unverified: needs a real browser** (headless Chrome crashes under this session's file sandbox; see note below)
 
 **Verification:**
-- [ ] `html-validate` → 0 errors
-- [ ] DevTools device emulation at 390×844: no horizontal scroll
-- [ ] Press Tab from page load: skip-link appears first, then focus ring visible on each stop
-- [ ] Toggle macOS appearance dark/light: page follows, contrast still passes
-- [ ] Console clean
+- [x] `html-validate` → 0 errors
+- [x] Every internal anchor resolves (`#main`); `styles.css`, `og-image.png`, `favicon.svg` all serve 200 locally and on Pages
+- [ ] DevTools 390×844: no horizontal scroll → **needs a browser**
+- [ ] Tab from page load: skip-link appears first, focus ring visible per stop → **needs a browser**
+- [ ] macOS appearance dark/light: page follows, contrast still passes → **needs a browser**
+- [x] No JS on the page → no console errors possible by construction
+
+**Environment note:** headless Chrome 158 crashes (`crashpad` denied writes to `~/Library/Application Support`, renderer dumps) under this session's file sandbox. Consequence: screenshots and Lighthouse must be produced from the owner's own browser or a terminal outside the sandbox — Tasks 8 and 9 depend on that, and it is not a site defect.
 
 **Dependencies:** Task 1 · **Files:** `index.html`, `styles.css`, `assets/favicon.svg`, `assets/og-image.png` · **Scope:** S
 
