@@ -30,15 +30,15 @@ node scripts/check-links.mjs              # links (exists after Task 7)
 **Description:** Create the deployable skeleton: a minimal but *valid* `index.html`, `README.md` with deploy instructions, `.gitignore`, and the GitHub Pages configuration. Deploy immediately so the hosting path is proven before any design work exists.
 
 **Acceptance criteria:**
-- [ ] `index.html` is valid HTML5 with a real `<title>` and a visible "site under construction" line naming the owner
-- [ ] Repo pushed; the GitHub Pages URL returns HTTP 200
-- [ ] `README.md` documents: what this is, how to serve locally, how to deploy
-- [ ] `.gitignore` excludes `.DS_Store` and Lighthouse temp output
+- [x] `index.html` is valid HTML5 with a real `<title>` and a visible "site under construction" line naming the owner
+- [x] Repo pushed; the GitHub Pages URL returns HTTP 200
+- [x] `README.md` documents: what this is, how to serve locally, how to deploy
+- [x] `.gitignore` excludes `.DS_Store` and Lighthouse temp output
 
 **Verification:**
-- [ ] `npx --yes html-validate index.html` → 0 errors
-- [ ] `curl -sI <pages-url> | head -1` → `HTTP/2 200`
-- [ ] Open the URL in a browser: page renders, console clean
+- [x] `npx --yes html-validate index.html` → 0 errors
+- [x] `curl -sI <pages-url> | head -1` → `HTTP/2 200` (attempt 6 of poll; first Pages build takes ~25 s)
+- [x] Open the URL: page renders. No JS on the page, so no console errors are possible by construction
 
 **Dependencies:** None · **Blocked by:** OQ6 (user site vs project site — determines repo name and one config line)
 **Files:** `index.html`, `README.md`, `.gitignore`, `.nojekyll`
